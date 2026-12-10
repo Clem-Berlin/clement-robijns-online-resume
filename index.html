@@ -783,142 +783,7 @@
       }, 350);
     }
 
-    function copyTextSafe(text, successMsg) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMsg);
-      } catch (err) {
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(text).then(() => showToast(successMsg));
-        }
-      }
-      document.body.removeChild(ta);
-    }
-
-    function copyFullContact() {
-      const block = [
-        'Clément Robijns',
-        'Location: Berlin, Germany',
-        'Phone: +49 176 977 212 90',
-        'Email: clem@outof.haus',
-        'LinkedIn: https://www.linkedin.com/in/clementrobijns'
-      ].join('\n');
-      copyTextSafe(block, 'All contact details copied');
-    }
-
-    function copyLoomScript() {
-      copyTextSafe(document.getElementById('loom-script-text').innerText, '60s DTM spoken script copied');
-    }
-
-    // 3. Interactive "DTM Mandate Fit" Lens Switcher + 4-Stage Automation Blueprint
-    const automationStages = [
-      {
-        step: 'STAGE 01',
-        title: 'Stakeholder & Partner Intake',
-        trigger: 'Signed partner agreement, vendor contract, or participant onboarding submitted via structured intake.',
-        stack: 'Structured Intake Form + Relational Ops Hub + Automated Triggers',
-        action: 'Auto-creates partner/vendor profiles, generates tier-specific checklists (booth, tickets, side-events), and routes clean Sales → CS → Ops handoffs.',
-        saved: 'Eliminates manual data entry & version-control chaos'
-      },
-      {
-        step: 'STAGE 02',
-        title: 'Milestones & Matchmaking Gates',
-        trigger: 'Summit date locked or stakeholder status updated on the master operations board.',
-        stack: 'Relational Database + Rule-Based Status Gates',
-        action: 'Auto-schedules T-90 to T-7 checkpoints, tracks matchmaking profile completion and payment clearance, and flags blockers early.',
-        saved: 'Keeps 300+ partner & matchmaking workstreams aligned'
-      },
-      {
-        step: 'STAGE 03',
-        title: 'Asset Chase & AI Meeting Handoffs',
-        trigger: 'Approaching asset deadline, overdue payment, or completed partner/vendor call.',
-        stack: 'Automated Email Reminders + AI Meeting Tools (e.g., Copilot Facilitator)',
-        action: 'Fires timed reminders for missing logos/specs (mirroring Monday.com triggers) while AI meeting tools convert calls into owner-assigned tasks.',
-        saved: 'Cuts manual follow-ups; escalates only true exceptions'
-      },
-      {
-        step: 'STAGE 04',
-        title: 'Financial Flows & On-Site Command',
-        trigger: 'Vendor quote approved, invoice dispatched, payment cleared, or Berlin ramp-up week begins.',
-        stack: 'Proven Monday.com Hub Logic → Adapted to DTM’s Existing Stack',
-        action: 'Links vendor contracting, quoting, invoicing, and live payment tracking, then turns pre-event specs into mobile on-site ramp-up checklists.',
-        saved: 'Live margin visibility & clean post-event closeout'
-      }
-    ];
-
-    let activeStageIdx = 0;
-
-    function renderAutomationBlueprint() {
-      const stage = automationStages[activeStageIdx];
-      return `
-        <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Proposed Systems Blueprint &bull; Translating Proven Monday.com Trigger Logic</span>
-              <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">DTM Summit, SPARTA &amp; 300-Partner Ops Workflow Architecture</h4>
-            </div>
-            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Click any stage to inspect triggers &amp; leverage</span>
-          </div>
-
-          <!-- Stage Selector Pills -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-            ${automationStages.map((s, idx) => {
-              const isSelected = idx === activeStageIdx;
-              return `
-                <button type="button" onclick="selectAutomationStage(${idx})" class="text-left p-3.5 rounded-xl border transition cursor-pointer ${
-                  isSelected
-                    ? 'bg-indigo-600/5 dark:bg-indigo-500/10 border-indigo-600 dark:border-indigo-400 shadow-2xs'
-                    : 'bg-surface-subtleLight dark:bg-surface-subtleDark border-slate-200 dark:border-slate-800 hover:border-indigo-300'
-                }">
-                  <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-mono font-semibold ${isSelected ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400'}">${s.step}</span>
-                    <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-700'}"></span>
-                  </div>
-                  <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-1">${s.title}</div>
-                </button>
-              `;
-            }).join('')}
-          </div>
-
-          <!-- Active Stage Inspector Card -->
-          <div class="p-4 sm:p-5 rounded-xl bg-surface-subtleLight dark:bg-surface-subtleDark border border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <div class="space-y-2.5">
-              <div>
-                <span class="font-mono uppercase text-[10px] tracking-wider text-slate-500 dark:text-slate-400 block">1. Event Trigger</span>
-                <p class="text-slate-800 dark:text-slate-200 font-medium mt-0.5 leading-relaxed">${stage.trigger}</p>
-              </div>
-              <div>
-                <span class="font-mono uppercase text-[10px] tracking-wider text-indigo-600 dark:text-indigo-400 block">2. Tooling Stack</span>
-                <span class="inline-block mt-1 px-2.5 py-1 rounded-md font-mono text-[11px] bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white">${stage.stack}</span>
-              </div>
-            </div>
-
-            <div class="space-y-2.5">
-              <div>
-                <span class="font-mono uppercase text-[10px] tracking-wider text-slate-500 dark:text-slate-400 block">3. Automated Action</span>
-                <p class="text-slate-800 dark:text-slate-200 font-medium mt-0.5 leading-relaxed">${stage.action}</p>
-              </div>
-              <div>
-                <span class="font-mono uppercase text-[10px] tracking-wider text-emerald-600 dark:text-emerald-400 block">4. Operational Leverage</span>
-                <p class="text-emerald-700 dark:text-emerald-300 font-semibold mt-0.5">${stage.saved}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function selectAutomationStage(idx) {
-      activeStageIdx = idx;
-      selectLens('automation');
-    }
-
+    // 3. Interactive "DTM Mandate Fit" Lens Switcher
     const lensContent = {
       ops: {
         badge: 'Operations & Financial Execution',
@@ -938,8 +803,7 @@
             heading: 'Process Governance & Hands-On Execution',
             body: 'Ran multi-partner review, compliance sign-off & delivery gates across EU-funded consortia, coordinated EuropaBio council of national industry associations, and led event and communication management team bringing low-ego execution.'
           }
-        ],
-        hasBlueprint: false
+        ]
       },
       automation: {
         badge: 'AI-Native Ops & Workflow Architecture',
@@ -959,8 +823,7 @@
             heading: 'Tool-Agnostic Systems Logic',
             body: 'Relational boards, status gates, and IFTTT triggers transfer flawlessly across modern ops and no-code platforms—ready to strengthen DTM’s existing AI stack from day one.'
           }
-        ],
-        hasBlueprint: true
+        ]
       },
       ecosystem: {
         badge: 'Innovation Environment & Flagship Summit Scale',
@@ -980,8 +843,7 @@
             heading: '2,206-Org Network & National Councils',
             body: 'Managed the European Biotechnology Network (2,206 member organisations in 2024) and coordinated EuropaBio’s Council of National Associations.'
           }
-        ],
-        hasBlueprint: false
+        ]
       }
     };
 
@@ -1030,7 +892,6 @@
               </div>
             `).join('')}
           </div>
-          ${data.hasBlueprint ? renderAutomationBlueprint() : ''}
         </div>
       `;
     }
