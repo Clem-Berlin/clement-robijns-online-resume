@@ -1,1 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Clément Robijns — Online Resume</title>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            surface: {
+              light: '#F8FAFC',
+              cardLight: '#FFFFFF',
+              subtleLight: '#F1F5F9',
+              dark: '#0B0D12',
+              cardDark: '#13161F',
+              subtleDark: '#191D29',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass-nav {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; color: #0F172A !important; }
+      .print-break-inside { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-surface-light text-slate-900 dark:bg-surface-dark dark:text-slate-100 transition-colors duration-200 selection:bg-indigo-500/20 selection:text-indigo-700 dark:selection:text-indigo-300">
 
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-sm font-medium shadow-lg border border-slate-800 dark:border-slate-200">
+    <svg class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky top-0 z-40 glass-nav bg-surface-light/90 dark:bg-surface-dark/90 border-b border-slate-200 dark:border-slate-800 no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Monogram -->
+      <a href="#overview" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-8 h-8 rounded-lg bg-slate-900 dark:bg-indigo-600 text-white font-mono text-xs font-semibold flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">CR</span>
+        <div class="hidden sm:block">
+          <span class="text-sm font-semibold tracking-tight block leading-none text-slate-900 dark:text-white">Clément Robijns</span>
+          <span class="text-[11px] text-indigo-600 dark:text-indigo-400 font-mono">Deep Tech Momentum &bull; Operations Lead</span>
+        </div>
+      </a>
+
+      <!-- Jump Links (Desktop) -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-400">
+        <a href="#profile-highlights" class="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/70 transition">Profile Highlights</a>
+        <a href="#mandate-fit" onclick="selectLens('automation')" class="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/70 transition">Automation &amp; Ops Blueprint</a>
+        <a href="#first-30-days" class="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/70 transition">First 30 Days at DTM</a>
+        <a href="#experience" class="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/70 transition">Experience</a>
+        <a href="#endorsements" class="px-2.5 py-1.5 rounded-lg hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/70 transition">Endorsements &amp; Recommendations</a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="triggerPrint()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-white dark:bg-surface-cardDark text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+          <span>Print / Save PDF</span>
+        </button>
+
+        <button id="theme-toggle" type="button" aria-label="Toggle Light and Dark Theme" class="p-2 rounded-lg bg-white dark:bg-surface-cardDark text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition cursor-pointer">
+          <svg id="icon-sun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg id="icon-moon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile & Tablet Quick-Jump Strip -->
+    <div class="lg:hidden flex items-center gap-1.5 overflow-x-auto px-4 py-2 border-t border-slate-200/70 dark:border-slate-800/70 text-xs font-medium text-slate-600 dark:text-slate-400">
+      <a href="#profile-highlights" class="px-2.5 py-1 rounded-md bg-white dark:bg-surface-cardDark border border-slate-200/80 dark:border-slate-800 whitespace-nowrap">Profile Highlights</a>
+      <a href="#mandate-fit" onclick="selectLens('automation')" class="px-2.5 py-1 rounded-md bg-white dark:bg-surface-cardDark border border-slate-200/80 dark:border-slate-800 whitespace-nowrap">Mandate Fit</a>
+      <a href="#first-30-days" class="px-2.5 py-1 rounded-md bg-white dark:bg-surface-cardDark border border-slate-200/80 dark:border-slate-800 whitespace-nowrap">First 30 Days at DTM</a>
+      <a href="#experience" class="px-2.5 py-1 rounded-md bg-white dark:bg-surface-cardDark border border-slate-200/80 dark:border-slate-800 whitespace-nowrap">Experience</a>
+      <a href="#endorsements" class="px-2.5 py-1 rounded-md bg-white dark:bg-surface-cardDark border border-slate-200/80 dark:border-slate-800 whitespace-nowrap">Endorsements &amp; Recommendations</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 pb-20 space-y-14 sm:space-y-16">
+
+    <section id="overview" class="space-y-6 scroll-mt-24">
+      <!-- Name & Headline -->
+      <div class="space-y-3">
+        <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white">
+          Clément Robijns
+        </h1>
+        <p class="text-base sm:text-lg font-medium text-indigo-600 dark:text-indigo-400 leading-snug">
+          Event Management and Production | B2B & Matchmaking Live Experiences across European Innovation Ecosystems
+        </p>
+      </div>
+
+      <!-- Subtitle / DTM Value Proposition -->
+      <p class="text-base sm:text-[17px] text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+        10+ years turning international summits and trade shows into seamless, repeatable operations
+      </p>
+
+      <!-- Location & Contact Pills with One-Click Copy -->
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-surface-cardDark text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800">
+          <svg class="w-3.5 h-3.5 text-emerald-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Berlin, Germany</span>
+        </span>
+
+        <button type="button" onclick="copyTextSafe('+49 176 977 212 90', 'Phone number copied')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono bg-white dark:bg-surface-cardDark text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition cursor-pointer" title="Click to copy phone">
+          <span>+49 176 977 212 90</span>
+          <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </button>
+
+        <button type="button" onclick="copyTextSafe('clem@outof.haus', 'Email address copied')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono bg-white dark:bg-surface-cardDark text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition cursor-pointer" title="Click to copy email">
+          <span>clem@outof.haus</span>
+          <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        </button>
+
+        <a href="https://www.linkedin.com/in/clementrobijns" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono bg-white dark:bg-surface-cardDark text-indigo-600 dark:text-indigo-400 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 transition">
+          <svg class="w-3.5 h-3.5 text-[#0A66C2]" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span>linkedin.com/in/clementrobijns</span>
+        </a>
+
+        <button type="button" onclick="copyFullContact()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 dark:bg-slate-800 text-white hover:bg-slate-800 dark:hover:bg-slate-700 transition cursor-pointer no-print">
+          <span>Copy All Contact Info</span>
+        </button>
+      </div>
+
+      <!-- 4 Key Impact Metric Cards -->
+      <div id="profile-highlights" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-2 scroll-mt-24">
+        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 shadow-2xs print-break-inside">
+          <div class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white font-mono">AI-Driven Workflows</div>
+          <div class="mt-1 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Monday.com + Copilot + Jira = unstructured-to-structured rule-based replacement of version-control chaos</div>
+          <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Co-built an asset chase engine automating stakeholder intake, vendor contracting, financial flows & on-site ramp-up command boards</p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 shadow-2xs print-break-inside">
+          <div class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white font-mono">~40 Congresses /Yr (2024-26)</div>
+          <div class="mt-1 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Brand Experiences · $3M+ in ARR</div>
+          <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Deployed end-to-end at global, European & regional level for top-40 pharma companies</p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 shadow-2xs print-break-inside">
+          <div class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white font-mono">EU Employee #2<br>(Impact XM) </div>
+          <div class="mt-1 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Founding European Ops (0->1 Regional Setup)</div>
+          <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Helped build from scratch the European delivery & partner network for a $100M+ US event marketing agency counting now +300 staff members in Europe</p>
+        </div>
+
+        <div class="p-4 sm:p-5 rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 shadow-2xs print-break-inside">
+          <div class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white font-mono">Curated &amp; Flagship Formats</div>
+          <div class="mt-1 text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Format-to-Audience Alignment</div>
+          <div class="mt-2 space-y-1.5 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            <p><strong class="font-semibold text-slate-700 dark:text-slate-200">Large-scale Summits &amp; Forums</strong> (e.g. GFFA Berlin, Swiss Biotech Days, AMR Conference, EFIB Forum) &rarr; VC &amp; private equity firms, industry reps, innovators &amp; academics.</p>
+            <p><strong class="font-semibold text-slate-700 dark:text-slate-200">Invite-Only High-Stakes Rooms</strong> (inside EU institutions or private executive galas) &rarr; policy-makers, regulators &amp; senior decision-makers.</p>
+            <p><strong class="font-semibold text-slate-700 dark:text-slate-200">Accelerator &amp; Ecosystem Programmes</strong> (e.g. AMR Accelerator Annual Summit, most successful editions of the European Biotech Week and the European Biotech SME Awards in 2018-19) &rarr; innovators, academics, researchers &amp; civil society (patient advocates, NGOs).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE DTM MANDATE FIT & AUTOMATION BLUEPRINT -->
+    <section id="mandate-fit" class="space-y-6 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Interactive Role Alignment</span>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white mt-0.5">DTM Operations Lead Mandate Fit</h2>
+        </div>
+        <span class="text-xs text-slate-500 dark:text-slate-400">Select a mandate lens to inspect fit &amp; highlight matching roles</span>
+      </div>
+
+      <!-- Lens Switcher Tabs -->
+      <div role="tablist" aria-label="DTM Mandate Lenses" class="grid grid-cols-1 md:grid-cols-3 gap-2 p-1.5 rounded-2xl bg-surface-subtleLight dark:bg-surface-subtleDark border border-slate-200 dark:border-slate-800">
+        <button type="button" role="tab" aria-selected="true" data-lens="ops" onclick="selectLens('ops')" class="lens-tab flex items-center justify-center md:justify-start gap-2.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-surface-cardDark text-slate-900 dark:text-white shadow-2xs border border-slate-200 dark:border-slate-700 transition cursor-pointer">
+          <span class="w-2 h-2 rounded-full bg-indigo-500 shrink-0"></span>
+          <span>Operations &amp; Financial Execution</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-lens="automation" onclick="selectLens('automation')" class="lens-tab flex items-center justify-center md:justify-start gap-2.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-transparent transition cursor-pointer">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+          <span>AI-Native Ops &amp; Workflow Architecture</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-lens="ecosystem" onclick="selectLens('ecosystem')" class="lens-tab flex items-center justify-center md:justify-start gap-2.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-transparent transition cursor-pointer">
+          <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+          <span>Ecosystem &amp; Flagship Summits</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Lens Spotlight Container (Populated by selectLens) -->
+      <div id="lens-spotlight" class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 shadow-2xs print-break-inside"></div>
+    </section>
+
+    <!-- 4. FIRST 30 DAYS AT DTM (IMMEDIATE OPERATIONAL LEVERAGE) -->
+    <section id="first-30-days" class="space-y-6 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Suggested Immediate Operational Leverage</span>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white mt-0.5">First 30 Days at Deep Tech Momentum</h2>
+        </div>
+        <span class="inline-flex items-center gap-1.5 self-start sm:self-auto px-2.5 py-1 rounded-full text-xs font-mono font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+          <span>Days 1–30 &bull; Audit, Shadow &amp; Relieve Load</span>
+        </span>
+      </div>
+
+      <!-- Phase 1 Execution Card -->
+      <div class="p-5 sm:p-6 rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 shadow-2xs space-y-5 print-break-inside">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Take Immediate Operational Weight Off the Core Team Ahead of the Next Summit Cycle</h3>
+          <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            Focus month one on learning DTM’s existing rhythm, owning day-to-day execution bottlenecks, and keeping cross-team deadlines on track ahead of the summit.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+          <div class="p-4 rounded-xl bg-surface-subtleLight dark:bg-surface-subtleDark border border-slate-200/80 dark:border-slate-800">
+            <div class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 mb-1">PRIORITY 01</div>
+            <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Ops &amp; Bottleneck Audit</div>
+            <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Map recurring summit, partner, vendor, and finance workflows across DTM’s existing tools to pinpoint where tasks are still manually routed.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-surface-subtleLight dark:bg-surface-subtleDark border border-slate-200/80 dark:border-slate-800">
+            <div class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 mb-1">PRIORITY 02</div>
+            <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Vendor, Budget &amp; Contract Ownership</div>
+            <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Take hands-on ownership of vendor contracting, venue logistics, PO tracking, and invoice sign-offs with zero-oversight rigor.</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-surface-subtleLight dark:bg-surface-subtleDark border border-slate-200/80 dark:border-slate-800">
+            <div class="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 mb-1">PRIORITY 03</div>
+            <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Single-Source Summit Runbook</div>
+            <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Consolidate critical-path deadlines, cross-team dependencies, and escalation triggers into one centralized live command hub if not already existing.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. INTERACTIVE EXPERIENCE TIMELINE -->
+    <section id="experience" class="space-y-6 scroll-mt-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Career Track Record</span>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white mt-0.5">Operational &amp; Ecosystem Experience</h2>
+        </div>
+
+        <!-- Experience Filter Controls -->
+        <div class="flex flex-wrap items-center gap-1.5 no-print">
+          <button type="button" data-exp-filter="all" onclick="filterExperience('all')" class="exp-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-indigo-600 transition cursor-pointer">All Roles</button>
+          <button type="button" data-exp-filter="ops" onclick="filterExperience('ops')" class="exp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-surface-cardDark text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition cursor-pointer">Operations &amp; Finance</button>
+          <button type="button" data-exp-filter="automation" onclick="filterExperience('automation')" class="exp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-surface-cardDark text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition cursor-pointer">Workflow &amp; AI Ops</button>
+          <button type="button" data-exp-filter="ecosystem" onclick="filterExperience('ecosystem')" class="exp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-surface-cardDark text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition cursor-pointer">Ecosystem &amp; Summits</button>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Role 1: Impact XM / Jack Morton -->
+        <article data-lenses="ops automation" class="exp-card p-5 sm:p-6 rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 shadow-2xs transition print-break-inside">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800/80">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Account Manager, Europe</h3>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">EU Employee #2</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 mt-0.5">Impact XM <span class="text-slate-400">(merged with Jack Morton in 2026)</span> &bull; Global Event Marketing Agency</p>
+            </div>
+            <div class="text-left sm:text-right shrink-0">
+              <span class="text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400 block">April 2024 – October 2026</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Remote (Berlin, DE)</span>
+            </div>
+          </div>
+
+          <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-500">
+            <li><strong class="font-semibold text-slate-900 dark:text-white">European Operations Build:</strong> Led day-to-day execution for Impact XM’s first EU-based client account and played a central role establishing the European partner &amp; vendor network enabling local delivery across EMEA and beyond.</li>
+            <li><strong class="font-semibold text-slate-900 dark:text-white">High-Volume Congress Delivery (~40/Yr &middot; $3M+ ARR):</strong> Delivered innovation and brand showcases across around 40 international, European, and regional industry &amp; scientific congresses for global Top-40 pharma companies.</li>
+            <li><strong class="font-semibold text-slate-900 dark:text-white">Central Multi-Stakeholder Hub:</strong> Orchestrated alignment across corporate clients, brand &amp; graphic agencies, congress organizers, regulatory compliance reviewers, AV partners, and third-party stand-building & production vendors through post-show financial reconciliation.</li>
+          </ul>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-1.5 text-[11px] font-mono">
+            <span class="px-2.5 py-1 rounded-md bg-surface-subtleLight dark:bg-surface-subtleDark text-slate-700 dark:text-slate-300">Event Marketing</span>
+            <span class="px-2.5 py-1 rounded-md bg-surface-subtleLight dark:bg-surface-subtleDark text-slate-700 dark:text-slate-300">Brand Exhibits</span>
+            <span class="px-2.5 py-1 rounded-md bg-surface-subtleLight dark:bg-surface-subtleDark text-slate-700 dark:text-slate-300">Top-40 Pharma</span>
+            <span class="px-2.5 py-1 rounded-md bg-surface-subtleLight dark:bg-surface-subtleDark text-slate-700 dark:text-slate-300">Account & Project Management</span>
+          </div>
+        </article>
+
+        <!-- Role 2: BIOCOM -->
+        <article data-lenses="ops ecosystem" class="exp-card p-5 sm:p-6 rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 shadow-2xs transition print-break-inside">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800/80">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">EU Project Manager</h3>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">Ops for EU Consortia (up to ~ €500M Funding)</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 mt-0.5">BIOCOM Interrelations GmbH &bull; Life Sciences Publishing, Events &amp; EU R&amp;I Consultancy</p>
+            </div>
+            <div class="text-left sm:text-right shrink-0">
+              <span class="text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400 block">Mar 2020 – Apr 2024</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Berlin, Germany</span>
+            </div>
+          </div>
+
+          <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-500">
+            <li><strong class="font-semibold text-slate-900 dark:text-white">AMR Accelerator Operations:</strong> Directed internal and external communication as well as flagship event operations for Europe’s largest PPP-funded antimicrobial resistance accelerator (9 parallel projects, 98 partners across 18 countries spanning investors, public authorities, pharma, and researchers).</li>
+            <li><strong class="font-semibold text-slate-900 dark:text-white">Parallel Horizon 2020 &amp; Horizon Europe Delivery:</strong> Work Package Leader across ENABLE, Be-Rural, Transition2BIO, and COMBINE—managing multi-partner governance, events, exhibitions, and publication approval procedures.</li>
+            <li><strong class="font-semibold text-slate-900 dark:text-white">Ecosystem Scale &amp; Flagship Conferences:</strong> Supported flagship conferences up to <strong>3,500 participants</strong> (AMR Conference, Swiss Biotech Days, GFFA Berlin) and managed the <strong>European Biotechnology Network</strong> (2,206 member organisations in 2024).</li>
+          </ul>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-1.5 text-[11px] font-mono">
+            <span class="px-2.5 py-1 rounded-md bg-surface-subtleLight dark:bg-surface-subtleDark text-slate-700 dark:text-slate-300">Horizon Europe / IMI</span>
+            <span class="px-2.5 py-1 rounded-md bg-surface-subtleLight dark:bg-surface-subtleDark text-slate-700 dark:text-slate-300">Flagship Summits (3,500 pax)</span>
+            <span class="px-2.5 py-1 rounded-md bg-surface-subtleLight dark:bg-surface-subtleDark text-slate-700 dark:text-slate-300">PPP Governance</span>
+          </div>
+        </article>
+
+        <!-- Role 3: EuropaBio -->
+        <article data-lenses="ops ecosystem" class="exp-card p-5 sm:p-6 rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 shadow-2xs transition print-break-inside">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800/80">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Communications &amp; Events Manager</h3>
+                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-amber-500/10 text-amber-800 dark:text-amber-300">Fast-Track Promotion (Intern &rarr; Manager in 2 Yrs)</span>
+              </div>
+              <p class="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 mt-0.5">EuropaBio &bull; The European Association for Biotech Industries</p>
+            </div>
+            <div class="text-left sm:text-right shrink-0">
+              <span class="text-xs font-mono font-semibold text-indigo-600 dark:text-indigo-400 block">May 2016 – Feb 2020</span>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Brussels, Belgium</span>
+            </div>
+          </div>
+
+          <ul class="mt-4 space-y-2.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-500">
+            <li><strong class="font-semibold text-slate-900 dark:text-white">Rapid Leadership Progression:</strong> Joined as youngest staff member (Intern) and promoted within two years to youngest Manager in EuropaBio history—supervising the communications and events team.</li>
+            <li><strong class="font-semibold text-slate-900 dark:text-white">Multi-Format Flagship &amp; Institutional Events:</strong> Helped the team deliver the record <strong>European Biotech Week edition</strong> (~ 150 events across 19 countries), project-managed EFIB Forum, the European Biotech SME Awards, Gala Dinners, and invite-only events inside the EU institutions.</li>
+            <li><strong class="font-semibold text-slate-900 dark:text-white">Stakeholder Alignment:</strong> Coordinated EuropaBio’s <strong>Council of National Associations</strong>.</li>
+          </ul>
+
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap gap-1.5 text-[11px] font-mono">
+            <span class="px-2.5 py-1 rounded-md bg-surface-subtleLight dark:bg-surface-subtleDark text-slate-700 dark:text-slate-300">Multi-event Initiative</span>
+            <span class="px-2.5 py-1 rounded-md bg-surface-subtleLight dark:bg-surface-subtleDark text-slate-700 dark:text-slate-300">Lead on Diverse Event Formats</span>
+          </div>
+        </article>
+
+    <!-- 6. EXECUTIVE ENDORSEMENTS & DIRECT RECOMMENDATIONS (full letters available upon request) -->
+    <section id="endorsements" class="space-y-6 scroll-mt-24">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Verified Track Record</span>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white mt-0.5">Executive Endorsements &amp; Direct Recommendations<br>(full letters available upon request)</h2>
+      </div>
+
+      <!-- 4 Executive Endorsements Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Endorsement 1: Julie Marlowe (Impact XM / Jack Morton) -->
+        <blockquote class="p-5 rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 shadow-2xs flex flex-col justify-between space-y-4 print-break-inside">
+          <div class="space-y-2.5">
+            <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-mono uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Impact XM / Jack Morton &bull; October 2026</span>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed italic">
+              &ldquo;He has been able to achieve success with some of the most challenging pharmaceutical programs... He is able to take complex projects and manage the many moving pieces from initial planning and strategy through execution onsite. His attention to detail, organization, and ability to anticipate potential challenges has made him a valuable member of the team... He works effectively across creative, production, operations, and client teams, helping keep everyone align and move toward a common goal. He brings a positive attitude to even the most demanding projects and is willing to step in wherever needed to help the team succeed. In fact, after submitting his official resignation, Clément extended his notice period by an additional month to ensure key projects were successfully completed and to avoid leaving the team in a difficult position.&rdquo;
+            </p>
+          </div>
+          <footer class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Julie Marlowe</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Account Director, Impact XM / Jack Morton (USA)</div>
+            </div>
+            <button type="button" onclick="copyTextSafe('julie_marlowe@jackmorton.com', 'Julie Marlowe email copied')" class="inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-md bg-surface-subtleLight dark:bg-surface-subtleDark text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 hover:border-indigo-400 hover:text-indigo-600 transition cursor-pointer" title="Click to copy email">
+              <span>julie_marlowe@jackmorton.com</span>
+              <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            </button>
+          </footer>
+        </blockquote>
+
+        <!-- Endorsement 2: Stephanie Saboda (Impact XM / Jack Morton) -->
+        <blockquote class="p-5 rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 shadow-2xs flex flex-col justify-between space-y-4 print-break-inside">
+          <div class="space-y-2.5">
+            <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-mono uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Impact XM / Jack Morton &bull; September 2026</span>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed italic">
+              &ldquo;Clément gives every project and client the same attention and is always quick to support his colleagues or change plans to deliver urgent programs. Even when challenges arise, Clément remains calm, solutions oriented, and optimistic. I trust him to manage his work without oversight because he always has every detail covered... When one client reduced their global footprint ending our working relationship, one of their affiliate teams fought to keep Clément as their business lead.&rdquo;
+            </p>
+          </div>
+          <footer class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Stephanie Saboda</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Senior Vice President, Group Business Director,<br>Impact XM / Jack Morton (USA)</div>
+            </div>
+            <button type="button" onclick="copyTextSafe('stephanie_saboda@jackmorton.com', 'Stephanie Saboda email copied')" class="inline-flex items-center gap-1.5 text-[11px] font-mono px-2.5 py-1 rounded-md bg-surface-subtleLight dark:bg-surface-subtleDark text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 hover:border-indigo-400 hover:text-indigo-600 transition cursor-pointer" title="Click to copy email">
+              <span>stephanie_saboda@jackmorton.com</span>
+              <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            </button>
+          </footer>
+        </blockquote>
+
+        <!-- Endorsement 3: Andreas Mietzsch (BIOCOM) -->
+        <blockquote class="p-5 rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 shadow-2xs flex flex-col justify-between space-y-4 print-break-inside">
+          <div class="space-y-2.5">
+            <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-mono uppercase tracking-wider bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">BIOCOM Interrelations GmbH &bull; May 2024</span>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed italic">
+              &ldquo;Mr Robijns consistently demonstrated exemplary initiative... In situations involving a high workload, he proved to be consistently resilient and efficient. He always carried out all tasks independently, carefully and in a well-structured manner&mdash;acting calmly, thoughtfully, with focus on the goal at hand, and with the utmost precision... He was always helpful and courteous and, whenever necessary, also set aside personal interests, which made him a very popular colleague amongst the staff.&rdquo;
+            </p>
+          </div>
+          <footer class="pt-3 border-t border-slate-100 dark:border-slate-800/80">
+            <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Andreas Mietzsch</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Managing Director, BIOCOM AG (Germany)</div>
+          </footer>
+        </blockquote>
+
+        <!-- Endorsement 4: Cosmin Popa (JLABS @ BE / EuropaBio) -->
+        <blockquote class="p-5 rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 shadow-2xs flex flex-col justify-between space-y-4 print-break-inside">
+          <div class="space-y-2.5">
+            <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-mono uppercase tracking-wider bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">EuropaBio &bull; June 2018</span>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed italic">
+              &ldquo;Clément has been one of the most professional, hardworking, creative and kind colleagues I ever worked with in my career... What did not change in the evolution of Clément at EuropaBio was his excellent work ethic, attention to detail, passion for event management and willingness to think out of the box, share new ideas, and improve ways of working.&rdquo;
+            </p>
+          </div>
+          <footer class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Cosmin Popa</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Scientific Engagement Regional Lead EMEA, Johnson & Johson (Belgium)</div>
+            </div>
+            <button type="button" onclick="copyTextSafe('+32 499 906 129', 'Cosmin Popa phone copied')" class="text-[11px] font-mono px-2 py-1 rounded-md bg-surface-subtleLight dark:bg-surface-subtleDark text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition cursor-pointer no-print">+32 499 906 129</button>
+          </footer>
+        </blockquote>
+      </div>
+
+      <!-- Direct Referees (One-Click Copy) -->
+      <div class="space-y-3 pt-2">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Direct Professional Referees - Previous Line Managers</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Referee 1: Catherine De Feyter -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 shadow-2xs space-y-3 print-break-inside">
+            <div>
+              <div class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Catherine De Feyter (2018-20)</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Head of Operations, European Federation of Pharmaceutical Industries and Associations (EFPIA)</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="copyTextSafe('catherine.defeyter@efpia.eu', 'Catherine De Feyter email copied')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-surface-subtleLight dark:bg-surface-subtleDark text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition cursor-pointer">
+                <span>catherine.defeyter@efpia.eu</span>
+                <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              </button>
+              <button type="button" onclick="copyTextSafe('+32 478 270 466', 'Catherine De Feyter phone copied')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-surface-subtleLight dark:bg-surface-subtleDark text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition cursor-pointer">
+                <span>+32 478 270 466</span>
+                <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Referee 2: Jerry Grady -->
+          <div class="p-5 rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 shadow-2xs space-y-3 print-break-inside">
+            <div>
+              <div class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">Jerry Grady (2024-25)</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Vice President, Strategic Accounts, 3D Exhibits</div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="copyTextSafe('jgrady@3dexhibits.com', 'Jerry Grady email copied')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-surface-subtleLight dark:bg-surface-subtleDark text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition cursor-pointer">
+                <span>jgrady@3dexhibits.com</span>
+                <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              </button>
+              <button type="button" onclick="copyTextSafe('+1 908 623 9375', 'Jerry Grady phone copied')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-surface-subtleLight dark:bg-surface-subtleDark text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition cursor-pointer">
+                <span>+1 908 623 9375</span>
+                <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EDUCATION, CERTIFICATIONS & LANGUAGES -->
+    <section id="credentials" class="space-y-6 scroll-mt-24">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Academic Background &amp; Linguistic Range</span>
+        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white mt-0.5">Education, Certifications &amp; Languages</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Education & Certifications (7 cols) -->
+        <div class="lg:col-span-7 p-5 sm:p-6 rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 space-y-5 print-break-inside">
+          <div class="space-y-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Education</h3>
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-xl bg-surface-subtleLight dark:bg-surface-subtleDark border border-slate-200/70 dark:border-slate-800">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-bold text-slate-900 dark:text-white">MSc in Professional Communication</span>
+                  <span class="text-xs font-mono text-indigo-600 dark:text-indigo-400">2014 – 2015</span>
+                </div>
+                <div class="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">University of Aberdeen, UK</div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Majors in Marketing Management, Innovative Business Model Development, and Interpersonal Management.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-xl bg-surface-subtleLight dark:bg-surface-subtleDark border border-slate-200/70 dark:border-slate-800">
+                  <div class="text-xs font-mono text-indigo-600 dark:text-indigo-400">2013 – 2014</div>
+                  <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5">Cultural Management Exchange</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Universidad de Huelva, Spain</div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-surface-subtleLight dark:bg-surface-subtleDark border border-slate-200/70 dark:border-slate-800">
+                  <div class="text-xs font-mono text-indigo-600 dark:text-indigo-400">2010 – 2013</div>
+                  <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5">BA Translation &amp; Interpreting</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Université de Liège, Belgium (EN-ES-FR)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-2">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Certifications &amp; Ongoing Training</h3>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed list-disc pl-4 marker:text-indigo-500">
+              <li>
+                <strong class="font-semibold text-slate-900 dark:text-white">First-Aid Certificate (August 2025):</strong> Obtained from the German Red Cross (<em>Deutsches Rotes Kreuz</em>).
+              </li>
+              <li>
+                <strong class="font-semibold text-slate-900 dark:text-white">German Language (B1 Refresher):</strong> Enrolled in evening classes at the Volkshochschule (VHS) starting January 2027.
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Languages (5 cols) -->
+        <div class="lg:col-span-5 p-5 sm:p-6 rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 space-y-4 print-break-inside">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Languages</h3>
+          <div class="space-y-3.5 text-xs">
+            <div>
+              <div class="flex justify-between font-medium mb-1">
+                <span class="text-slate-900 dark:text-white font-semibold">French</span>
+                <span class="font-mono text-slate-500 dark:text-slate-400">Native</span>
+              </div>
+              <div class="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full bg-indigo-600 dark:bg-indigo-400 rounded-full" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-medium mb-1">
+                <span class="text-slate-900 dark:text-white font-semibold">English</span>
+                <span class="font-mono text-slate-500 dark:text-slate-400">Full Professional (C2)</span>
+              </div>
+              <div class="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full bg-indigo-600 dark:bg-indigo-400 rounded-full" style="width: 96%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-medium mb-1">
+                <span class="text-slate-900 dark:text-white font-semibold">Spanish</span>
+                <span class="font-mono text-slate-500 dark:text-slate-400">Full Professional (C2)</span>
+              </div>
+              <div class="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full bg-indigo-600 dark:bg-indigo-400 rounded-full" style="width: 96%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-medium mb-1">
+                <span class="text-slate-900 dark:text-white font-semibold">German</span>
+                <span class="font-mono text-slate-500 dark:text-slate-400">Limited Working (A2+)</span>
+              </div>
+              <div class="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full bg-emerald-500 rounded-full" style="width: 56%"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-medium mb-1">
+                <span class="text-slate-900 dark:text-white font-semibold">Dutch</span>
+                <span class="font-mono text-slate-500 dark:text-slate-400">Limited Working (A1)</span>
+              </div>
+              <div class="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full bg-slate-400 dark:bg-slate-600 rounded-full" style="width: 30%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-surface-cardDark py-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>Interactive CV; Clément Robijns</span>
+      </div>
+      <div class="flex items-center gap-2 no-print">
+        <button type="button" onclick="triggerPrint()" class="px-3 py-1.5 rounded-lg font-medium bg-surface-subtleLight dark:bg-surface-subtleDark text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition cursor-pointer">
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 8. INTERACTIVE "60-SECOND INTRO VIDEO FOR DTM" MODAL -->
+  <div id="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs">
+    <div class="w-full max-w-2xl rounded-2xl bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+        <div>
+          <h3 id="video-modal-title" class="text-base font-bold text-slate-900 dark:text-white">60-Second Intro Video for Deep Tech Momentum</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Addressed to Sylvie &amp; DTM's Head of Operations &bull; Operations Lead Mandate</p>
+        </div>
+        <button id="close-video-modal" type="button" aria-label="Close modal" class="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Tabs -->
+      <div class="px-5 pt-2 border-b border-slate-200 dark:border-slate-800 flex gap-3">
+        <button type="button" id="modal-tab-player" onclick="switchModalTab('player')" class="px-3 py-2 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 cursor-pointer">
+          Video Player (Loom / YouTube / Vimeo)
+        </button>
+        <button type="button" id="modal-tab-script" onclick="switchModalTab('script')" class="px-3 py-2 text-xs font-medium border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer">
+          60s Spoken Script for Sylvie &amp; Ops Head
+        </button>
+      </div>
+
+      <!-- Panel 1: Video Player -->
+      <div id="modal-panel-player" class="p-5 space-y-4">
+        <div id="video-frame-container" class="aspect-video w-full rounded-xl bg-slate-900 border border-slate-800 flex flex-col items-center justify-center p-6 text-center">
+          <div class="w-12 h-12 rounded-full bg-indigo-500/20 text-indigo-400 flex items-center justify-center mb-3">
+            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <p class="text-sm font-semibold text-white">Paste Loom, YouTube, or Vimeo Link to Render Player</p>
+          <p class="text-xs text-slate-400 max-w-md mt-1 leading-relaxed">
+            Supports <code class="text-indigo-300">loom.com/share/...</code>, <code class="text-indigo-300">youtube.com/watch?v=...</code>, <code class="text-indigo-300">youtu.be/...</code>, and <code class="text-indigo-300">vimeo.com/...</code> URLs.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="video-url-input" type="url" placeholder="https://www.loom.com/share/your-video-id" class="flex-1 px-3.5 py-2 rounded-xl text-xs bg-surface-subtleLight dark:bg-surface-subtleDark border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500" />
+          <button type="button" onclick="loadCustomVideo()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer">
+            Embed Video
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel 2: Ready-to-Record 60s Spoken Script -->
+      <div id="modal-panel-script" class="hidden p-5 space-y-3 max-h-[65vh] overflow-y-auto">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400">Runtime: ~58 Seconds (140 Words) &bull; Direct, Calm &amp; Builder-Focused</span>
+          <button type="button" onclick="copyLoomScript()" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-surface-subtleLight dark:bg-surface-subtleDark border border-slate-200 dark:border-slate-700 hover:border-indigo-400 transition cursor-pointer">
+            Copy Script
+          </button>
+        </div>
+        <div id="loom-script-text" class="p-4 rounded-xl bg-surface-subtleLight dark:bg-surface-subtleDark border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-700 dark:text-slate-300 space-y-3 leading-relaxed">
+          <p><strong class="text-slate-900 dark:text-white">[0:00–0:13 | Direct Hook]</strong> "Hi Sylvie, and hi to DTM's Head of Operations—Clément here in Berlin. Stepping back from Customer Success made complete sense, because looking closely at your Operations Lead mandate, this is the exact seat I've spent the last decade building for."</p>
+          <p><strong class="text-slate-900 dark:text-white">[0:13–0:33 | 0-to-1 Execution Proof]</strong> "When I joined Impact XM as Employee #2 in Europe, we had zero regional delivery infrastructure. I built our European partner network and delivery workflows from scratch, scaling to nearly 40 international congresses a year—a $3M+ portfolio—owning everything from vendor contracting to post-show financial reconciliation."</p>
+          <p><strong class="text-slate-900 dark:text-white">[0:33–0:49 | AI-Native Ops &amp; Ecosystems]</strong> "At Impact XM / Jack Morton, I co-built a Monday.com ops hub automating stakeholder intake, vendor contracting, invoicing, and payment tracking—and earlier at BIOCOM and EuropaBio, I ran Horizon Europe accelerator operations across 98 partners in 18 countries and large-scale European summits."</p>
+          <p><strong class="text-slate-900 dark:text-white">[0:49–0:60 | Close]</strong> "I'd love to bring that calm, zero-oversight operational ownership to take weight off the leadership team ahead of your next summit cycle. Thanks for watching!"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Application Script -->
+  <script>
+    // 1. Theme Toggle (Default: Clean Light Notion/Linear Palette)
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle');
+
+    function setTheme(mode) {
+      if (mode === 'dark') {
+        htmlEl.classList.add('dark');
+        localStorage.setItem('dtm-dossier-theme', 'dark');
+      } else {
+        htmlEl.classList.remove('dark');
+        localStorage.setItem('dtm-dossier-theme', 'light');
+      }
+    }
+
+    if (localStorage.getItem('dtm-dossier-theme') === 'dark') {
+      setTheme('dark');
+    } else {
+      setTheme('light');
+    }
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        setTheme(htmlEl.classList.contains('dark') ? 'light' : 'dark');
+      });
+    }
+
+    // 2. Clipboard & Toast Helper
+    let toastTimer;
+    function showToast(message, duration = 2600) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, duration);
+    }
+
+    function copyTextSafe(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg));
+        }
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyFullContact() {
+      const block = [
+        'Clément Robijns',
+        'Location: Berlin, Germany',
+        'Phone: +49 176 977 212 90',
+        'Email: clem@outof.haus',
+        'LinkedIn: https://www.linkedin.com/in/clementrobijns'
+      ].join('\n');
+      copyTextSafe(block, 'All contact details copied');
+    }
+
+    function copyLoomScript() {
+      copyTextSafe(document.getElementById('loom-script-text').innerText, '60s DTM spoken script copied');
+    }
+
+    function triggerPrint() {
+      let printDialogOpened = false;
+      const onBeforePrint = () => {
+        printDialogOpened = true;
+      };
+      window.addEventListener('beforeprint', onBeforePrint, { once: true });
+
+      try {
+        window.print();
+      } catch (err) {
+        // Programmatic print blocked by sandboxed preview iframe
+      }
+
+      setTimeout(() => {
+        window.removeEventListener('beforeprint', onBeforePrint);
+        if (!printDialogOpened) {
+          try {
+            const clone = document.documentElement.cloneNode(true);
+            clone.classList.remove('dark');
+            const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Clement-Robijns-DTM-Operations-Lead-Dossier.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 5000);
+          } catch (e) {
+            // Fallback if download is also restricted
+          }
+          showToast('Preview blocks print popups — press Ctrl/Cmd + P right here, or open the downloaded HTML file in Chrome/Safari to Save as PDF', 6500);
+        }
+      }, 350);
+    }
+
+    function copyTextSafe(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg));
+        }
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyFullContact() {
+      const block = [
+        'Clément Robijns',
+        'Location: Berlin, Germany',
+        'Phone: +49 176 977 212 90',
+        'Email: clem@outof.haus',
+        'LinkedIn: https://www.linkedin.com/in/clementrobijns'
+      ].join('\n');
+      copyTextSafe(block, 'All contact details copied');
+    }
+
+    function copyLoomScript() {
+      copyTextSafe(document.getElementById('loom-script-text').innerText, '60s DTM spoken script copied');
+    }
+
+    // 3. Interactive "DTM Mandate Fit" Lens Switcher + 4-Stage Automation Blueprint
+    const automationStages = [
+      {
+        step: 'STAGE 01',
+        title: 'Stakeholder & Partner Intake',
+        trigger: 'Signed partner agreement, vendor contract, or participant onboarding submitted via structured intake.',
+        stack: 'Structured Intake Form + Relational Ops Hub + Automated Triggers',
+        action: 'Auto-creates partner/vendor profiles, generates tier-specific checklists (booth, tickets, side-events), and routes clean Sales → CS → Ops handoffs.',
+        saved: 'Eliminates manual data entry & version-control chaos'
+      },
+      {
+        step: 'STAGE 02',
+        title: 'Milestones & Matchmaking Gates',
+        trigger: 'Summit date locked or stakeholder status updated on the master operations board.',
+        stack: 'Relational Database + Rule-Based Status Gates',
+        action: 'Auto-schedules T-90 to T-7 checkpoints, tracks matchmaking profile completion and payment clearance, and flags blockers early.',
+        saved: 'Keeps 300+ partner & matchmaking workstreams aligned'
+      },
+      {
+        step: 'STAGE 03',
+        title: 'Asset Chase & AI Meeting Handoffs',
+        trigger: 'Approaching asset deadline, overdue payment, or completed partner/vendor call.',
+        stack: 'Automated Email Reminders + AI Meeting Tools (e.g., Copilot Facilitator)',
+        action: 'Fires timed reminders for missing logos/specs (mirroring Monday.com triggers) while AI meeting tools convert calls into owner-assigned tasks.',
+        saved: 'Cuts manual follow-ups; escalates only true exceptions'
+      },
+      {
+        step: 'STAGE 04',
+        title: 'Financial Flows & On-Site Command',
+        trigger: 'Vendor quote approved, invoice dispatched, payment cleared, or Berlin ramp-up week begins.',
+        stack: 'Proven Monday.com Hub Logic → Adapted to DTM’s Existing Stack',
+        action: 'Links vendor contracting, quoting, invoicing, and live payment tracking, then turns pre-event specs into mobile on-site ramp-up checklists.',
+        saved: 'Live margin visibility & clean post-event closeout'
+      }
+    ];
+
+    let activeStageIdx = 0;
+
+    function renderAutomationBlueprint() {
+      const stage = automationStages[activeStageIdx];
+      return `
+        <div class="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800/80 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Proposed Systems Blueprint &bull; Translating Proven Monday.com Trigger Logic</span>
+              <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">DTM Summit, SPARTA &amp; 300-Partner Ops Workflow Architecture</h4>
+            </div>
+            <span class="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Click any stage to inspect triggers &amp; leverage</span>
+          </div>
+
+          <!-- Stage Selector Pills -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+            ${automationStages.map((s, idx) => {
+              const isSelected = idx === activeStageIdx;
+              return `
+                <button type="button" onclick="selectAutomationStage(${idx})" class="text-left p-3.5 rounded-xl border transition cursor-pointer ${
+                  isSelected
+                    ? 'bg-indigo-600/5 dark:bg-indigo-500/10 border-indigo-600 dark:border-indigo-400 shadow-2xs'
+                    : 'bg-surface-subtleLight dark:bg-surface-subtleDark border-slate-200 dark:border-slate-800 hover:border-indigo-300'
+                }">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-mono font-semibold ${isSelected ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-500 dark:text-slate-400'}">${s.step}</span>
+                    <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-700'}"></span>
+                  </div>
+                  <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-1">${s.title}</div>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Active Stage Inspector Card -->
+          <div class="p-4 sm:p-5 rounded-xl bg-surface-subtleLight dark:bg-surface-subtleDark border border-slate-200 dark:border-slate-800 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="space-y-2.5">
+              <div>
+                <span class="font-mono uppercase text-[10px] tracking-wider text-slate-500 dark:text-slate-400 block">1. Event Trigger</span>
+                <p class="text-slate-800 dark:text-slate-200 font-medium mt-0.5 leading-relaxed">${stage.trigger}</p>
+              </div>
+              <div>
+                <span class="font-mono uppercase text-[10px] tracking-wider text-indigo-600 dark:text-indigo-400 block">2. Tooling Stack</span>
+                <span class="inline-block mt-1 px-2.5 py-1 rounded-md font-mono text-[11px] bg-white dark:bg-surface-cardDark border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white">${stage.stack}</span>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div>
+                <span class="font-mono uppercase text-[10px] tracking-wider text-slate-500 dark:text-slate-400 block">3. Automated Action</span>
+                <p class="text-slate-800 dark:text-slate-200 font-medium mt-0.5 leading-relaxed">${stage.action}</p>
+              </div>
+              <div>
+                <span class="font-mono uppercase text-[10px] tracking-wider text-emerald-600 dark:text-emerald-400 block">4. Operational Leverage</span>
+                <p class="text-emerald-700 dark:text-emerald-300 font-semibold mt-0.5">${stage.saved}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectAutomationStage(idx) {
+      activeStageIdx = idx;
+      selectLens('automation');
+    }
+
+    const lensContent = {
+      ops: {
+        badge: 'Operations & Financial Execution',
+        badgeStyle: 'bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/20',
+        title: 'Supported Capacity Building for Regional Delivery in Europe & Owned $3M+ Full-Lifecycle Execution',
+        intro: 'DTM needs an operator who can step in without hand-holding, structure messy multi-party workflows, and own budgets, vendors, and full delivery—the exact mandate I executed across Impact XM / Jack Morton, BIOCOM, and EuropaBio.',
+        cards: [
+          {
+            heading: 'Employee #2 in Europe<br>(Impact XM)',
+            body: 'Joined with zero regional project management capacity on the grounds and played a key role in establishing European workflows and regional partner networks.'
+          },
+          {
+            heading: 'Full-Cycle Financial & Vendor Ownership',
+            body: 'Owned vendor contracting, multi-currency budget balancing, on-site execution, and post-show reconciliation across a $3M+ annual portfolio.'
+          },
+          {
+            heading: 'Process Governance & Hands-On Execution',
+            body: 'Ran multi-partner review, compliance sign-off & delivery gates across EU-funded consortia, coordinated EuropaBio council of national industry associations, and led event and communication management team bringing low-ego execution.'
+          }
+        ],
+        hasBlueprint: false
+      },
+      automation: {
+        badge: 'AI-Native Ops & Workflow Architecture',
+        badgeStyle: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20',
+        title: 'Proven Monday.com Ops Engine + Transferable Automation Architecture for DTM',
+        intro: 'Accommodating the needs of 6000+ attendees, securing enough matchmaking rooms, and ensuring no detail slips through the cracks means replacing manual spreadsheet chasing with automated triggers—drawing on my hands-on Monday.com, Copilot, and Jira experience to leverage any AI-supported processes already in place at DTM.',
+        cards: [
+          {
+            heading: 'Monday.com Ops Hub',
+            body: 'Co-built a centralized Monday.com workflow engine automating stakeholder intake, vendor contracting, quoting, invoice dispatch, payment status monitoring, and automated email reminders & alerts for ~40 annual brand showcases.'
+          },
+          {
+            heading: 'Copilot & Structured Jira Flows',
+            body: 'Used Microsoft Copilot for meeting-to-task handoffs across time zones, alongside working inside structured Jira milestone workflows.'
+          },
+          {
+            heading: 'Tool-Agnostic Systems Logic',
+            body: 'Relational boards, status gates, and IFTTT triggers transfer flawlessly across modern ops and no-code platforms—ready to strengthen DTM’s existing AI stack from day one.'
+          }
+        ],
+        hasBlueprint: true
+      },
+      ecosystem: {
+        badge: 'Innovation Environment & Flagship Summit Scale',
+        badgeStyle: 'bg-amber-500/10 text-amber-800 dark:text-amber-300 border-amber-500/20',
+        title: 'Deep Understanding of European R&I Accelerators, Summits & Policy-Industry Networks',
+        intro: 'Before commercial delivery in congresses, I spent nearly eight years inside EU, national and regional innovation ecosystems—connecting founders, corporates, investors, and political institutions around high-visibility flagship gatherings.',
+        cards: [
+          {
+            heading: 'High-capacity Conferences & 150-Event Weeks',
+            body: 'Supported the organisation of conferences involving up to 3,500 participants and played a central role delivering the European Biotech Week (up to 150 events across 19 countries).'
+          },
+          {
+            heading: 'Horizon Europe & AMR Accelerator Operations',
+            body: 'Led Work Packages on events and communications across several Horizon Europe projects and public-private partnerships including the AMR Accelerator for which I coordinated internal/external ops across 9 projects and 98 partners from 18 countries.'
+          },
+          {
+            heading: '2,206-Org Network & National Councils',
+            body: 'Managed the European Biotechnology Network (2,206 member organisations in 2024) and coordinated EuropaBio’s Council of National Associations.'
+          }
+        ],
+        hasBlueprint: false
+      }
+    };
+
+    function selectLens(lensKey) {
+      const data = lensContent[lensKey];
+      if (!data) return;
+
+      // Update Tab Buttons
+      document.querySelectorAll('.lens-tab').forEach(btn => {
+        const active = btn.getAttribute('data-lens') === lensKey;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (active) {
+          btn.className = 'lens-tab flex items-center justify-center md:justify-start gap-2.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-surface-cardDark text-slate-900 dark:text-white shadow-2xs border border-slate-200 dark:border-slate-700 transition cursor-pointer';
+        } else {
+          btn.className = 'lens-tab flex items-center justify-center md:justify-start gap-2.5 px-4 py-3 rounded-xl text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white border border-transparent transition cursor-pointer';
+        }
+      });
+
+      // Highlight matching Experience Cards
+      document.querySelectorAll('.exp-card').forEach(card => {
+        const lenses = (card.getAttribute('data-lenses') || '').split(' ');
+        if (lenses.includes(lensKey)) {
+          card.classList.add('ring-1', 'ring-indigo-500/40', 'border-indigo-300', 'dark:border-indigo-700');
+        } else {
+          card.classList.remove('ring-1', 'ring-indigo-500/40', 'border-indigo-300', 'dark:border-indigo-700');
+        }
+      });
+
+      const spotlightEl = document.getElementById('lens-spotlight');
+      if (!spotlightEl) return;
+      spotlightEl.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-1 rounded-full text-xs font-medium border ${data.badgeStyle}">${data.badge}</span>
+            <span class="text-xs font-mono text-slate-400">Aligned timeline roles highlighted below &darr;</span>
+          </div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">${data.title}</h3>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${data.intro}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 pt-1">
+            ${data.cards.map(c => `
+              <div class="p-4 rounded-xl bg-surface-subtleLight dark:bg-surface-subtleDark border border-slate-200/80 dark:border-slate-800">
+                <div class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${c.heading}</div>
+                <p class="mt-1.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${c.body}</p>
+              </div>
+            `).join('')}
+          </div>
+          ${data.hasBlueprint ? renderAutomationBlueprint() : ''}
+        </div>
+      `;
+    }
+
+    selectLens('ops');
+
+    // 4. Experience Timeline Filter Buttons
+    function filterExperience(filterKey) {
+      document.querySelectorAll('.exp-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-exp-filter') === filterKey;
+        if (active) {
+          btn.className = 'exp-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-indigo-600 transition cursor-pointer';
+        } else {
+          btn.className = 'exp-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-surface-cardDark text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition cursor-pointer';
+        }
+      });
+
+      document.querySelectorAll('.exp-card').forEach(card => {
+        const lenses = (card.getAttribute('data-lenses') || '').split(' ');
+        if (filterKey === 'all' || lenses.includes(filterKey)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 5. Video Modal Controls
+    const videoModal = document.getElementById('video-modal');
+    const closeVideoModalBtn = document.getElementById('close-video-modal');
+
+    function openVideoModal(defaultTab = 'player') {
+      if (!videoModal) return;
+      videoModal.classList.remove('hidden');
+      videoModal.classList.add('flex');
+      switchModalTab(defaultTab);
+    }
+
+    function closeVideoModal() {
+      if (!videoModal) return;
+      videoModal.classList.add('hidden');
+      videoModal.classList.remove('flex');
+    }
+
+    if (closeVideoModalBtn) {
+      closeVideoModalBtn.addEventListener('click', closeVideoModal);
+    }
+
+    if (videoModal) {
+      videoModal.addEventListener('click', (e) => {
+        if (e.target === videoModal) closeVideoModal();
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && videoModal && !videoModal.classList.contains('hidden')) {
+        closeVideoModal();
+      }
+    });
+
+    function switchModalTab(tab) {
+      const playerPanel = document.getElementById('modal-panel-player');
+      const scriptPanel = document.getElementById('modal-panel-script');
+      const playerTab = document.getElementById('modal-tab-player');
+      const scriptTab = document.getElementById('modal-tab-script');
+      if (!playerPanel || !scriptPanel || !playerTab || !scriptTab) return;
+
+      const activeClasses = 'px-3 py-2 text-xs font-semibold border-b-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 cursor-pointer';
+      const inactiveClasses = 'px-3 py-2 text-xs font-medium border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer';
+
+      if (tab === 'script') {
+        playerPanel.classList.add('hidden');
+        scriptPanel.classList.remove('hidden');
+        playerTab.className = inactiveClasses;
+        scriptTab.className = activeClasses;
+      } else {
+        scriptPanel.classList.add('hidden');
+        playerPanel.classList.remove('hidden');
+        scriptTab.className = inactiveClasses;
+        playerTab.className = activeClasses;
+      }
+    }
+
+    function loadCustomVideo() {
+      const input = document.getElementById('video-url-input');
+      const container = document.getElementById('video-frame-container');
+      if (!input || !container) return;
+
+      const rawUrl = input.value.trim();
+      if (!rawUrl) {
+        showToast('Please paste a Loom, YouTube, or Vimeo URL');
+        return;
+      }
+
+      let embedUrl = '';
+      try {
+        const parsed = new URL(rawUrl);
+        if (parsed.hostname.includes('loom.com')) {
+          const match = parsed.pathname.match(/\/(?:share|embed)\/([a-zA-Z0-9]+)/);
+          if (match) embedUrl = `https://www.loom.com/embed/${match[1]}`;
+        } else if (parsed.hostname.includes('youtube.com')) {
+          const id = parsed.searchParams.get('v');
+          if (id) embedUrl = `https://www.youtube.com/embed/${id}`;
+        } else if (parsed.hostname.includes('youtu.be')) {
+          const id = parsed.pathname.replace('/', '');
+          if (id) embedUrl = `https://www.youtube.com/embed/${id}`;
+        } else if (parsed.hostname.includes('vimeo.com')) {
+          const match = parsed.pathname.match(/\/(\d+)/);
+          if (match) embedUrl = `https://player.vimeo.com/video/${match[1]}`;
+        }
+      } catch (err) {
+        showToast('Invalid URL format');
+        return;
+      }
+
+      if (!embedUrl) {
+        showToast('Unsupported video link—use Loom, YouTube, or Vimeo');
+        return;
+      }
+
+      container.innerHTML = `<iframe src="${embedUrl}" class="w-full h-full rounded-xl border-0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="60-Second Intro Video"></iframe>`;
+      showToast('Video embedded successfully');
+    }
+  </script>
+</body>
+</html>
